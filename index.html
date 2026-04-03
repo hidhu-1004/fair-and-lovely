@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cute Questions</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive;
+      text-align: center;
+      overflow: hidden;
+      background: linear-gradient(to right, pink, white);
+    }
+
+    /* Hearts */
+    .heart {
+      position: fixed;
+      top: -10px;
+      font-size: 22px;
+      animation: fall linear infinite;
+      opacity: 0.8;
+      filter: drop-shadow(0 0 5px purple);
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+      }
+    }
+
+    /* Start Page */
+    #startPage {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(to right, lightblue, white);
+    }
+
+    /* Question Page */
+    #questionPage {
+      display: none;
+      margin-top: 80px;
+      position: relative;
+    }
+
+    /* Buttons */
+    #buttonBox {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .btn {
+      padding: 15px 25px;
+      margin: 10px;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+      background-color: pink;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+    }
+
+    .btn::before {
+      content: "🐼 ";
+    }
+
+    #noBtn {
+      position: relative;
+    }
+
+    #backBtn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: pink;
+      border-radius: 20px;
+      padding: 8px 15px;
+      border: none;
+      cursor: pointer;
+    }
+
+    #characterGif {
+      width: 140px;
+      margin: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Hearts -->
+<script>
+for (let i = 0; i < 30; i++) {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💜";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+  document.body.appendChild(heart);
+}
+</script>
+
+<!-- Start Page -->
+<div id="startPage">
+  <h1>The question I want to ask</h1>
+  <button class="btn" onclick="startQuiz()">Start</button>
+</div>
+
+<!-- Question Page -->
+<div id="questionPage">
+  <button id="backBtn" onclick="goBack()">⬅ Back</button>
+
+  <img id="characterGif">
+
+  <h2 id="questionText"></h2>
+
+  <div id="buttonBox">
+    <button class="btn" onclick="nextQuestion()">Yes</button>
+    <button id="noBtn" class="btn">No</button>
+  </div>
+</div>
+
+<script>
+const questions = [
+   "hi man how are you right now every thing is ok",
+  "did you like me man as best friend",
+  "can you travel upto last of my life ",
+  "are you happy when you talk with me",
+  "did you trust me",
+  "Did you love this coding?",
+  "did you konw what is position in my life",
+  "Did you want this relation to life ",
+  "is iam in the betfriend list in u r life ",
+  "u konw that u also the most impotant person in my life"
+];
+
+// 🔥 LOCAL GIFS (you will add files)
+const gifs = [
+  "gifs/gif1.gif",
+  "gifs/gif2.gif",
+  "gifs/gif3.gif",
+  "gifs/gif4.gif",
+  "gifs/gif5.gif",
+  "gifs/gif6.gif",
+  "gifs/gif7.gif",
+  "gifs/gif8.gif",
+  "gifs/gif9.gif",
+  "gifs/gif10.gif"
+];
+
+let current = 0;
+
+function startQuiz() {
+  document.getElementById("startPage").style.display = "none";
+  document.getElementById("questionPage").style.display = "block";
+  loadQuestion();
+}
+
+function loadQuestion() {
+  document.getElementById("questionText").innerText = questions[current];
+  document.getElementById("characterGif").src = gifs[current];
+
+  const noBtn = document.getElementById("noBtn");
+
+  // Reset
+  noBtn.style.position = "relative";
+  noBtn.style.left = "0px";
+  noBtn.style.top = "0px";
+
+  noBtn.onmouseover = null;
+  noBtn.onclick = null;
+
+  // Activate movement
+  setTimeout(() => {
+    noBtn.style.position = "absolute";
+    noBtn.style.left = "55%";
+    noBtn.style.top = "60%";
+
+    noBtn.onmouseover = moveButton;
+    noBtn.onclick = moveButton;
+  }, 800);
+}
+
+// Stay inside screen
+function moveButton() {
+  const noBtn = document.getElementById("noBtn");
+
+  const btnWidth = noBtn.offsetWidth;
+  const btnHeight = noBtn.offsetHeight;
+
+  const maxX = window.innerWidth - btnWidth - 20;
+  const maxY = window.innerHeight - btnHeight - 20;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+function nextQuestion() {
+  current++;
+  if (current >= questions.length) {
+    document.body.innerHTML = "<h2>💖 You said YES to everything 💖</h2>";
+  } else {
+    loadQuestion();
+  }
+}
+
+function goBack() {
+  if (current > 0) {
+    current--;
+    loadQuestion();
+  }
+}
+</script>
+
+</body>
+</html>
